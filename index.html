@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 15px;border-bottom:1px solid #b99442}
+.logo{font-size:34px;font-weight:bold;color:#d9b45b;letter-spacing:4px}
+.tagline{color:#aaa;letter-spacing:3px;font-size:11px;margin-top:8px}
+main{max-width:650px;margin:auto;padding:20px}
+h1{text-align:center;color:#d9b45b;font-size:25px}
+.intro{text-align:center;color:#bbb;line-height:1.6}
+.cards{display:flex;gap:12px;margin:25px 0}
+.card{flex:1;background:#171717;border:1px solid #9c7935;border-radius:12px;padding:18px 8px;text-align:center;cursor:pointer}
+.card strong{display:block;color:#e3bd65;font-size:20px;margin-bottom:8px}
+.card span{font-size:12px;color:#ccc}
+.card.active{background:#302512;border-color:#f0c65e}
+#chat{background:#141414;border:1px solid #444;border-radius:12px;padding:15px;min-height:230px}
+#messages{height:250px;overflow:auto}
+.msg{padding:10px;margin:8px 0;border-radius:9px;line-height:1.5;white-space:pre-wrap}
+.bot{background:#242424;color:#f0d18a}
+.user{background:#383020;text-align:right}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;background:#222;border:1px solid #777;border-radius:8px;padding:13px;color:white;font-size:16px}
+button{background:#c39b45;color:#111;border:0;border-radius:8px;padding:12px;font-weight:bold}
+.note{text-align:center;color:#888;font-size:11px;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEXORA AI</div>
+<div class="tagline">THE FUTURE IS YOURS</div>
+</header>
+<main>
+<h1>Due intelligenze. Una visione.</h1>
+<p class="intro">Benvenuto in NEXORA AI. Scegli il tuo assistente e inizia a esplorare le tue idee.</p>
+
+<div class="cards">
+<div class="card active" onclick="selectAI('EVA',this)">
+<strong>EVA</strong><span>Intelligenza emotiva<br>Creativa e intuitiva</span>
+</div>
+<div class="card" onclick="selectAI('ALEX',this)">
+<strong>ALEX</strong><span>Intelligenza strategica<br>Analitica e concreta</span>
+</div>
+</div>
+
+<section id="chat">
+<div id="messages">
+<div class="msg bot">Ciao! Sono EVA. Oppure puoi scegliere ALEX. Quale idea vuoi esplorare oggi?</div>
+</div>
+<div class="controls">
+<input id="question" placeholder="Scrivi il tuo messaggio..." onkeydown="if(event.key==='Enter')send()">
+<button onclick="send()">INVIA</button>
+</div>
+</section>
+<p class="note">Versione iniziale dimostrativa • NEXORA AI</p>
+</main>
+
+<script>
+let assistant="EVA";
+function selectAI(name,el){
+assistant=name;
+document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
+el.classList.add("active");
+addMessage("Ora stai parlando con "+name+". Come posso aiutarti?",false);
+}
+function addMessage(text,user){
+let box=document.createElement("div");
+box.className="msg "+(user?"user":"bot");
+box.textContent=text;
+document.getElementById("messages").appendChild(box);
+document.getElementById("messages").scrollTop=99999;
+}
+function send(){
+let input=document.getElementById("question");
+let q=input.value.trim();
+if(!q)return;
+addMessage(q,true);
+input.value="";
+let answer=assistant==="EVA"
+?"Mi piace questa idea! Raccontami qualcosa in più: possiamo esplorarla insieme, immaginare nuove possibilità e darle una direzione."
+:"Analizziamo la tua idea con metodo. Dobbiamo definire obiettivo, risorse necessarie, fattibilità e prossimi passi.";
+setTimeout(()=>addMessage(answer,false),400);
+}
+</script>
+</body>
+</html>
